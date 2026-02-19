@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Brick wall background */
+.brick-wall {
+  background-color: #8B4513;
+  background-image: 
+    linear-gradient(335deg, #654321 23px, transparent 23px),
+    linear-gradient(155deg, #654321 23px, transparent 23px),
+    linear-gradient(335deg, #654321 23px, transparent 23px),
+    linear-gradient(155deg, #654321 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+}
+
+/* Animated brick wall */
+.animated-wall {
+  background-color: #8B4513;
+  background-image: 
+    linear-gradient(335deg, #654321 23px, transparent 23px),
+    linear-gradient(155deg, #654321 23px, transparent 23px),
+    linear-gradient(335deg, #654321 23px, transparent 23px),
+    linear-gradient(155deg, #654321 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+  animation: wallPulse 8s ease-in-out infinite;
+}
+
+/* Spray particles effect */
+.spray-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.spray-particles::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, transparent 2px, rgba(255,255,255,0.1) 3px, transparent 4px),
+    radial-gradient(circle at 80% 70%, transparent 1px, rgba(0,0,0,0.1) 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, transparent 2px, rgba(255,255,255,0.05) 3px, transparent 4px);
+  background-size: 100px 100px;
+  animation: particleFloat 6s linear infinite;
+}
+
+/* Header glow effects */
+.header-glow {
+  animation: headerGlow 3s ease-in-out infinite alternate;
+}
+
+.animate-glow {
+  animation: textGlow 4s ease-in-out infinite alternate;
+}
+
+.animate-flicker {
+  animation: flicker 2s infinite;
+}
+
+/* Canvas container for overflow handling */
+.canvas-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Custom slider styles */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #9333ea;
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 10px #9333ea;
+}
+
+.slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #9333ea;
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: all 0.3s ease;
+}
+
+.slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 10px #9333ea;
+}
+
+/* Animation keyframes */
+@keyframes wallPulse {
+  0%, 100% { 
+    filter: brightness(1) contrast(1); 
+  }
+  50% { 
+    filter: brightness(0.95) contrast(1.05); 
+  }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-10px) translateY(-5px); }
+  50% { transform: translateX(5px) translateY(-10px); }
+  75% { transform: translateX(-5px) translateY(5px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes headerGlow {
+  0% { text-shadow: 3px 3px 0px #000, 6px 6px 0px #FF006E, 0 0 20px #FF006E; }
+  100% { text-shadow: 3px 3px 0px #000, 6px 6px 0px #FF006E, 0 0 30px #FF006E, 0 0 40px #FF006E; }
+}
+
+@keyframes textGlow {
+  0% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+  100% { text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.6); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+  52% { opacity: 1; }
+  54% { opacity: 0.8; }
+  56% { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Animation utility classes */
+.animate-pulse {
+  animation: pulse 0.6s ease-in-out;
+}
+
+.animate-bounce {
+  animation: bounce 0.6s ease-in-out;
+}
+
+.animate-shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+/* Hover effects */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9333ea;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
